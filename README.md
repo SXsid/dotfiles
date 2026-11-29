@@ -1,7 +1,7 @@
 # dotfiles
 
-My Neovim (LazyVim-based) and tmux config. Origin machine is Arch + Omarchy;
-target machine is a company Mac. Only nvim + tmux are ported — Omarchy itself
+My Neovim (LazyVim-based), tmux and Ghostty config. Origin machine is Arch + Omarchy;
+target machine is a company Mac. Only nvim, tmux and Ghostty are ported — Omarchy itself
 (Hyprland, waybar, etc.) is Linux-only and does not apply to macOS.
 
 ## What's in here
@@ -9,8 +9,12 @@ target machine is a company Mac. Only nvim + tmux are ported — Omarchy itself
 ```
 dotfiles/
 ├── nvim/               a plain COPY of ~/.config/nvim
-└── tmux/
-    └── tmux.conf       a plain COPY of ~/.config/tmux/tmux.conf
+├── tmux/
+│   └── tmux.conf       a plain COPY of ~/.config/tmux/tmux.conf
+└── ghostty/
+    ├── config.linux    a plain COPY of ~/.config/ghostty/config (Omarchy machine)
+    └── config.mac      Mac version: same font/colors/padding, Linux-only lines
+                        removed, Mac keyboard options added
 ```
 
 These are real, independent copies — no symlinks. That means git here only
@@ -49,6 +53,29 @@ nvim
 tmux
 # inside tmux: prefix (Ctrl-Space) then q   -> reloads config, should show no errors
 ```
+
+### Ghostty on the Mac
+
+```bash
+# font first - without it Ghostty silently falls back and looks wrong
+brew install --cask font-jetbrains-mono-nerd-font
+
+mkdir -p ~/.config/ghostty
+[ -e ~/.config/ghostty/config ] && mv ~/.config/ghostty/config ~/.config/ghostty/config.bak
+cp ~/dotfiles/ghostty/config.mac ~/.config/ghostty/config
+
+# fully quit Ghostty (Cmd+Q) and reopen, then confirm the font is found:
+ghostty +list-fonts | grep -i jetbrains
+```
+
+Mac-specific differences in `config.mac`: font-size 14 (Retina renders
+smaller), `font-thicken = false` (keeps text crisp like Linux),
+`macos-option-as-alt = true` (Option works as Alt in nvim/tmux/Claude Code),
+`macos-titlebar-style = tabs`. Removed: `async-backend = epoll`,
+`gtk-toolbar-style`, Insert-key and Hyprland split keybinds, and the
+Omarchy theme `config-file` include (colors are inlined instead).
+
+Also in Claude Code on the Mac: `/config` -> Theme -> `dark`.
 
 That's the whole transition. Everything else below is for when something
 breaks and you need to know where to look.

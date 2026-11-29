@@ -1,3 +1,6 @@
+# Dynamic theme colors
+config-file = ?"~/.local/state/omarchy/current/theme/ghostty.conf"
+
 background = #1a1b26
 foreground = #a9b1d6
 cursor-color = #c0caf5
